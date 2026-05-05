@@ -1,0 +1,39 @@
+<mvc:View
+    controllerName="ui5.livraisons.controller.Launchpad"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+    <Page>
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Image src="img/logo.svg" width="2.7rem"/>
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Launchpad"/>
+                </contentMiddle>
+            </Bar>
+        </customHeader>
+        <content>
+            <FlexBox wrap="Wrap" alignItems="Start">
+                <items>
+                    <GenericTile class="sapUiTinyMargin customTileHeader" 
+                        header="Packing" press=".onNavToPacking">
+                        <TileContent footer="Prép. pour expédition">
+                            <ImageContent src="sap-icon://product"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin customTileHeader" 
+                        header="Préparation des livraisons" press=".on_NEW_NavToDeliveryPreparation">
+                        <TileContent footer="Livraisons et OPs">
+                            <VBox fitContainer="true" alignItems="Start" justifyContent="End" class="iconContainer">
+                                <items>
+                                    <Label text="&#xe00c;" class="forkliftIcon"/>
+                                    </items>
+                            </VBox>
+                        </TileContent>
+                    </GenericTile>
+                </items>
+            </FlexBox>
+        </content>
+    </Page>
+</mvc:View>

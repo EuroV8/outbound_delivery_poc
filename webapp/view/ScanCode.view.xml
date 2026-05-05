@@ -1,0 +1,37 @@
+<mvc:View
+    controllerName="ui5.livraisons.controller.ScanCode"
+    xmlns:ndc="sap.ndc"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+    <Page>
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Image src="img/logo.svg" width="2.7rem"/>
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Scan d'étiquette palette (Nouveau Packing)"/>
+                </contentMiddle>
+            </Bar>
+        </customHeader>
+        <content>
+            <VBox justifyContent="SpaceBetween" fitContainer="true">
+                <FlexBox height="100%" direction="Column" justifyContent="Center" alignItems="Center">
+                        <HBox>
+                            <Input id="codeInputBox" placeholder="Numéro code barres" width="auto" class="sapUiSmallMarginEnd big-input"/>
+                            <Button press=".onScan" icon="sap-icon://qr-code" class="big-icon"/>
+                        </HBox>
+                </FlexBox>
+                <Toolbar class="sapUiSmallMargin">
+                    <ToolbarSpacer/>
+                        <layoutData>
+                            <FlexItemData growFactor="1" />
+                        </layoutData>
+                        <Button width="50%" text="Annuler" type="Back" press=".onGoBack"/>
+                        <ToolbarSpacer/>
+                        <Button width="50%" text="Confirmer" type="Accept" press=".getCodeAndNavigate"/>
+                </Toolbar>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

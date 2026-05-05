@@ -1,0 +1,41 @@
+<mvc:View
+    controllerName="ui5.livraisons.controller.DeleteItem"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+  <Page>
+    <customHeader>
+      <Bar>
+        <contentLeft>
+          <Image src="img/logo.svg" width="2.7rem"/>
+        </contentLeft>
+        <contentMiddle>
+          <Title text="Confirmer Suppression"/>
+        </contentMiddle>
+      </Bar>
+    </customHeader>   
+    <content>
+      <VBox class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiTinyMarginEnd" alignItems="Center">
+        <VBox class="blueBoxBackground sapUiSmallMargin" alignItems="Center">
+          <Text text="Supprimer l'article?" class="questionText sapUiLargeMarginTop sapUiLargeMarginBottom" />
+        </VBox>
+        <HBox>
+          <GenericTile header="Annuler" press="onNavBack" class="sapUiSmallMarginBegin sapUiSmallMarginEnd customTileHeader">
+            <TileContent footer="Retour vers liste d'UM">
+              <ImageContent src="sap-icon://nav-back" />
+            </TileContent>
+          </GenericTile>
+          <GenericTile header="Confirmer" press="onProceedToPacking" class="sapUiSmallMarginBegin sapUiSmallMarginEnd customTileHeader">
+            <TileContent footer="Suppression">
+              <VBox fitContainer="true" alignItems="Start" justifyContent="End" class="iconContainer">
+                <items>
+                  <Label text="&#xe164;" class="packingIcon"/>
+                </items>
+              </VBox>
+            </TileContent>
+          </GenericTile>
+        </HBox>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

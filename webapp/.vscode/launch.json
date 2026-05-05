@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run outbound_deliveries_sap",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/outbound_deliveries_sap/node_modules/@sap/html5-repo-mock/index.js",
+      "cwd": "${workspaceFolder}/outbound_deliveries_sap",
+      "env": {
+        "PORT": "6004",
+        "MOCK_LOOKUP_DIRS": "[\"webapp\"]",
+        "run.config": "{\"handlerId\":\"ui5_flat_run_config_handler_id\",\"runnableId\":\"/home/user/projects/outbound_deliveries_sap\"}"
+      },
+      "args": [
+        "--standalone",
+        "/ui5livraisons/test/flpSandbox.html",
+        "--ui5",
+        "{\"version\":\".\"}"
+      ],
+      "envFile": "${workspaceFolder}/outbound_deliveries_sap/.env1",
+      "preLaunchTask": "Build outbound_deliveries_sap"
+    }
+  ]
+}

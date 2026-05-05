@@ -1,0 +1,54 @@
+<mvc:View xmlns:cards="sap.f.cards"
+  controllerName="ui5.livraisons.controller.TOList"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+  <Page>
+    <customHeader>
+      <Bar>
+        <contentLeft>
+          <Image src="img/logo.svg" width="2.7rem"/>
+        </contentLeft>
+        <contentMiddle>
+          <Title text="Liste des Ordres de Prélèvement"/>
+        </contentMiddle>
+      </Bar>
+    </customHeader>
+    <content>
+        <Toolbar>
+            <Title text="Numéro de livraison : {deliveryNumber}" />
+        </Toolbar>
+        <Table
+                id="ToTable"
+                items="{/transportOrders}"
+                mode="SingleSelectMaster"
+                selectionChange="onSelectRow">
+                <columns>
+                    <Column>
+                        <Text text="Numéro OP" />
+                    </Column>
+                    <Column>
+                        <Text text="Article" />
+                    </Column>
+                    <Column>
+                        <Text text="Quantité" />
+                    </Column>
+                    <Column>
+                        <Text text="Emplacement" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{toNumber}" />
+                            <Text text="{articleName}" />
+                            <Text text="{quantity}" />
+                            <Text text="{location}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+      <Button text="Retour" press=".onGoBack" />
+      <Button text="Sélectionner" press=".onSelect" />
+    </content>
+  </Page>
+</mvc:View>

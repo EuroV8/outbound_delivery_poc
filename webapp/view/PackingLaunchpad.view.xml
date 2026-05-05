@@ -1,0 +1,41 @@
+<mvc:View
+    controllerName="ui5.livraisons.controller.PackingLaunchpad"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+    <Page>
+    <customHeader>
+      <Bar>
+        <contentLeft>
+          <Image src="img/logo.svg" width="2.7rem"/>
+        </contentLeft>
+        <contentMiddle>
+          <Title text="Launchpad Packing"/>
+        </contentMiddle>
+      </Bar>
+    </customHeader>
+        <content>
+            <FlexBox wrap="Wrap" alignItems="Start">
+                <items>
+                    <GenericTile class="sapUiTinyMargin customTileHeader" 
+                        header="Nouveau" press=".onStartPacking">
+                        <TileContent footer="Démarrer packing" class="sapUiTinyMarginBottom">
+                            <ImageContent src="sap-icon://add-product"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin customTileHeader" 
+                        header="Reprendre" press=".onContinuePacking">
+                        <TileContent footer="Packing déjà démarré" class="sapUiTinyMarginBottom">
+                            <ImageContent src="sap-icon://refresh"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin customTileHeader" 
+                        header="Retour Launchpad" press=".onGoBack">
+                        <TileContent footer="Menu Principal" class="sapUiTinyMarginBottom">
+                            <ImageContent src="sap-icon://arrow-left"/>
+                        </TileContent>
+                    </GenericTile>
+                </items>
+            </FlexBox>
+        </content>
+    </Page>
+</mvc:View>

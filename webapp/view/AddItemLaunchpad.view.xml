@@ -1,0 +1,51 @@
+<mvc:View
+	controllerName="ui5.livraisons.controller.AddItemLaunchpad"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	displayBlock="true"
+	height="100%"
+	busyIndicatorDelay="0"
+>
+    <Page>
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Image src="img/logo.svg" width="2.7rem"/>
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Ajouter article"/>
+                </contentMiddle>
+            </Bar>
+        </customHeader>
+        <content>
+            <FlexBox wrap="Wrap" alignItems="Start">
+                <items>
+                    <GenericTile class="sapUiTinyMargin customTileHeader" 
+                        header="Scanner Carton" press=".onAddItemScan">
+                        <TileContent footer="Ou entrée manuelle" class="sapUiTinyMarginBottom">
+                            <ImageContent src="sap-icon://bar-code"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin customTileHeader" 
+                        header="Ajout articles" press="">
+                        <TileContent footer="Carton" class="sapUiTinyMarginBottom">
+                            <ImageContent src="sap-icon://add"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin customTileHeader" 
+                        header="Picking" press="">
+                        <TileContent footer="Hors Carton" class="sapUiTinyMarginBottom">
+                            <ImageContent src="sap-icon://cart"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin customTileHeader" 
+                        header="Retour" press=".onGoBack">
+                        <TileContent footer="Liste Articles" class="sapUiTinyMarginBottom">
+                            <ImageContent src="sap-icon://arrow-left"/>
+                        </TileContent>
+                    </GenericTile>
+                </items>
+            </FlexBox>
+        </content>
+    </Page>
+</mvc:View>

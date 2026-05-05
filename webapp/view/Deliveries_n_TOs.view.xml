@@ -1,0 +1,83 @@
+<mvc:View
+  controllerName="ui5.livraisons.controller.Deliveries_n_TOs"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+  <Page>
+    <customHeader>
+      <Bar>
+        <contentLeft>
+          <Image src="img/logo.svg" width="2.7rem"/>
+        </contentLeft>
+        <contentMiddle>
+          <Title text="Liste des livraisons"/>
+        </contentMiddle>
+      </Bar>
+    </customHeader>
+    <content>
+        <Table>
+            <columns>
+                <Column class="customHeader">
+                    <Label text="Numéro Livraison" class="customColumnText" wrapping="true"/>
+                </Column>
+                <Column class="customHeader">
+                    <Label text="Priorité" class="customColumnText" wrapping="true"/>
+                </Column>
+                <Column class="customHeader">
+                    <Label text="Date" class="customColumnText" wrapping="true"/>
+                </Column>
+            </columns>
+        </Table>
+        <List
+                id="deliveryList"
+                items="{deliveryListModel>/deliveries}"
+                itemPress=".onSelectRow">
+                <items>
+                    <CustomListItem type="Active">
+                        <VBox>
+                            <Table alternateRowColors="true">
+                                    <columns>
+                                        <Column/>
+                                        <Column/>
+                                        <Column/>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem class="customColumn">
+                                            <cells>
+                                                <Text text="{deliveryListModel>deliveryNumber}" class="customColumnText"/>
+                                                <Text text="{deliveryListModel>priority}" class="customColumnText"/>
+                                                <Text text="{deliveryListModel>provisionalDate}" class="customColumnText"/>
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                                    <List
+                                        id="toList"
+                                        visible="false"
+                                        items="{ path: 'deliveryListModel>transportOrders', templateShareable: true }"
+                                        class="sapUiMediumMarginBegin sapUiTinyMarginEnd">
+                                        <items>        
+                                             <StandardListItem
+                                                title="{deliveryListModel>toNumber}"
+                                                description="{deliveryListModel>articleName}"
+                                                type="Active"
+                                                press=".onTOSelect"
+                                            />
+                                        </items>
+                                    </List>
+                        </VBox>
+                    </CustomListItem> 
+                </items>
+        </List>
+        </content>
+        <footer>
+            <Toolbar class="sapUiTinyMarginTop">
+                <ToolbarSpacer/>
+                    <Button width="80%" text="Retour" press=".onGoBack" type="Back"/>
+                    <PullToRefresh
+                    id="pullToRefresh"
+                    refresh="handleRefresh" />
+                <ToolbarSpacer/>
+            </Toolbar>
+        </footer>
+  </Page>
+</mvc:View>

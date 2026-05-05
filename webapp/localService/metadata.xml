@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0"
+xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+xmlns:sap="http://www.sap.com/Protocols/SAPData">
+<edmx:DataServices m:DataServiceVersion="2.0">
+    <Schema Namespace="ZLIV_OT_SRV" xml:lang="en" sap:schema-version="1"
+    xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+    <EntityType Name="DHeader" sap:content-version="1">
+        <Key>
+            <PropertyRef Name="deliveryNumber"/>
+        </Key>
+        <Property Name="deliveryNumber" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="DelivNO" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="provisionalDate" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="DelivDate" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="status" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="DelivStat" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="priority" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="DelivPrio" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <NavigationProperty Name="hdr2items" Relationship="ZLIV_OT_SRV.HDR_TO_ITEM" FromRole="FromRole_HDR_TO_ITEM" ToRole="ToRole_HDR_TO_ITEM"/>
+    </EntityType>
+    <EntityType Name="DItem" sap:content-version="1">
+        <Key>
+            <PropertyRef Name="deliveryNumber"/>
+            <PropertyRef Name="toItemNr"/>
+        </Key>
+        <Property Name="deliveryNumber" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="DelivNO" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="toItemNr" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="ItemNO" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="matNr" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="MatNR" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="articleName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="ArticleName" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="location" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="StorageLocation" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="quantity" Type="Edm.Decimal" Nullable="false" Precision="31" Scale="0" sap:unicode="false" sap:label="ArticleQty" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="unit" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="AritcleUnit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+    </EntityType>
+    <Association Name="HDR_TO_ITEM" sap:content-version="1">
+        <End Type="ZLIV_OT_SRV.DHeader" Multiplicity="1" Role="FromRole_HDR_TO_ITEM"/>
+        <End Type="ZLIV_OT_SRV.DItem" Multiplicity="*" Role="ToRole_HDR_TO_ITEM"/>
+        <ReferentialConstraint>
+            <Principal Role="FromRole_HDR_TO_ITEM">
+                <PropertyRef Name="deliveryNumber"/>
+            </Principal>
+            <Dependent Role="ToRole_HDR_TO_ITEM">
+                <PropertyRef Name="deliveryNumber"/>
+            </Dependent>
+        </ReferentialConstraint>
+    </Association>
+    <EntityContainer Name="ZLIV_OT_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+        <EntitySet Name="DHeaderSet" EntityType="ZLIV_OT_SRV.DHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+        <EntitySet Name="DItemSet" EntityType="ZLIV_OT_SRV.DItem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+        <AssociationSet Name="HDR_TO_ITEMSet" Association="ZLIV_OT_SRV.HDR_TO_ITEM" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+            <End EntitySet="DHeaderSet" Role="FromRole_HDR_TO_ITEM"/>
+            <End EntitySet="DItemSet" Role="ToRole_HDR_TO_ITEM"/>
+        </AssociationSet>
+    </EntityContainer>
+    <atom:link rel="self" href="http://my-sap-backend:8000/sap/opu/odata/sap/ZLIV_OT_SRV/$metadata"
+    xmlns:atom="http://www.w3.org/2005/Atom"/>
+    <atom:link rel="latest-version" href="http://my-sap-backend:8000/sap/opu/odata/sap/ZLIV_OT_SRV/$metadata"
+    xmlns:atom="http://www.w3.org/2005/Atom"/>
+</Schema>
+</edmx:DataServices>
+</edmx:Edmx>

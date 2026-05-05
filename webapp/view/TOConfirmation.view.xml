@@ -1,0 +1,80 @@
+<mvc:View
+  controllerName="ui5.livraisons.controller.TOConfirmation"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+  <Page>
+    <customHeader>
+      <Bar>
+        <contentLeft>
+          <Image src="img/logo.svg" width="2.7rem"/>
+        </contentLeft>
+        <contentMiddle>
+          <Title text="Confirmer OP"/>
+        </contentMiddle>
+      </Bar>
+    </customHeader>
+    <content>
+      <VBox class="sapUiSmallMargin toLocation">
+          <items>
+              <VBox alignItems="Start">
+                <Text text="Article" class="toBoldText"/>
+                <Text id="articleNameText" class="toConfirmInfoText"/>
+              </VBox>
+              <VBox alignItems="Start" wrap="Wrap">
+                <Text text="Numéro Livraison" class="sapUiTinyMarginEnd toBoldText"/>
+                <Text id="deliveryNumberText" wrapping="false" class="sapUiSmallMarginEnd toConfirmInfoText"/>
+              </VBox>
+              <VBox alignItems="Start" wrap="Wrap">
+                <Text text="Numéro OP" class="sapUiSmallMarginEnd toBoldText"/>
+                <Text id="toNumberText" wrapping="false" class="toConfirmInfoText"/>
+              </VBox>
+          </items>
+      </VBox>
+      <FlexBox justifyContent="SpaceBetween" direction="Column" class="sapUiSmallMargin">
+        <FlexBox justifyContent="SpaceBetween" fitContainer="true" class="sapUiSmallMarginBottom sapUiTinyMarginEnd">
+          <items>
+            <VBox class="toLocation sapUiTinyMarginEnd">
+              <layoutData>
+                 <FlexItemData growFactor="1" />
+              </layoutData>
+              <Text class="toConfirmBoldText" text="Emplacement      ⠀"/>
+              <Text id="locationText" class="toLocationCenterText toConfirmInfoText sapUiTinyMarginTop"/>
+            </VBox>
+            <VBox id="scannedLocationBox" class="toScannedLocation">
+              <layoutData>
+                 <FlexItemData growFactor="1" />
+              </layoutData>
+              <Text class="toConfirmBoldText" text="Emplacement Scanné" />
+              <Input id="scanLocationInputBox" placeholder="Scanner/entrer emplacement" liveChange=".onScanLocation"/>
+            </VBox>
+          </items>
+        </FlexBox>
+        <FlexBox justifyContent="SpaceBetween" fitContainer="true" class="sapUiSmallMarginBottom">
+          <items>
+            <VBox class="toLocation sapUiTinyMarginEnd">
+              <layoutData>
+                <FlexItemData growFactor="1" />
+              </layoutData>
+              <Text class="toConfirmBoldText" text="Qté. à prélever" />
+              <Text id="desiredQuantityText" class="toConfirmInfoText toLocationCenterText sapUiTinyMarginTop" />
+            </VBox>
+            <VBox id="quantityBox" class="toQtyInput">
+              <layoutData>
+                <FlexItemData growFactor="1" />
+              </layoutData>
+              <Text class="toConfirmBoldText" text="Saisie qté. prélevée" />
+              <Input id="inputQtyBox" placeholder="Saisir quantité" liveChange=".onQtyInput" type="Number"/>
+            </VBox>
+          </items>
+        </FlexBox>
+      </FlexBox>
+    </content>
+    <footer>
+      <Toolbar class="sapUiSmallMargin">
+            <Button width="50%" text="Retour Articles" type="Back" press=".onGoBack" />
+            <ToolbarSpacer/>
+            <Button id="confirmButton" width="50%" text="Confirmer" press=".onConfirmTO" type="Accept" enabled="false"/>
+      </Toolbar>
+    </footer>
+  </Page>
+</mvc:View>

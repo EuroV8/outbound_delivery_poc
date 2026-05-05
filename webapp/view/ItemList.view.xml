@@ -1,0 +1,106 @@
+<mvc:View xmlns:cards="sap.f.cards"
+  controllerName="ui5.livraisons.controller.ItemList"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+  xmlns="sap.m">
+  <Page>
+    <customHeader>
+        <Bar>
+            <contentLeft>
+                <Image src="img/logo.svg" width="2.7rem"/>
+            </contentLeft>
+            <contentMiddle>
+                <Title text="Packing - Liste d'Articles"/>
+            </contentMiddle>
+        </Bar>
+    </customHeader>
+    <content>
+        <VBox class="sapUiTinyMargin toLocation">
+            <items>
+                <VBox alignItems="Start">
+                    <Text text="N° UM" class="toBoldText"/>
+                    <Text text="{handlingUnit>/huNumber}" class="toConfirmInfoText"/>
+                </VBox>
+                <VBox alignItems="Start" wrap="Wrap">
+                    <Text text="Type UM" class="sapUiTinyMarginEnd toBoldText"/>
+                    <Text text="{handlingUnit>/huType}" wrapping="false" class="sapUiSmallMarginEnd toConfirmInfoText"/>
+                </VBox>
+            </items>
+        </VBox>
+       <Table>
+            <columns>
+                 <Column class="customHeader">
+                    <Label text="N°" class="customColumnText" wrapping="true"/>
+                </Column>
+                <Column class="customHeader">
+                    <Label text="Quantité" class="customColumnText" wrapping="true"/>
+                </Column>
+                <Column class="customHeader">
+                    <Label text="Type" class="customColumnText" wrapping="true"/>
+                </Column>
+            </columns>
+        </Table>
+        <List
+                id="handlingUnitList"
+                items="{handlingUnit>/contents}"
+                class="sapUiTinyMargin">
+                <items>
+                    <CustomListItem type="Active">
+                        <VBox>
+                            <Table itemPress=".onSelectRow" alternateRowColors="true">
+                                    <columns >
+                                        <Column/>
+                                        <Column/>
+                                        <Column/>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem type="Active" class="customColumn">
+                                            <cells>
+                                                <Text text="{handlingUnit>contentNumber}" class="customColumnText"/>
+                                                <Text text="{handlingUnit>amount}" class="customColumnText"/>
+                                                <Text text="{handlingUnit>contentType}" class="customColumnText"/>
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                                <List
+                                    id="itemList"
+                                    visible="false"
+                                    items="{ path: 'handlingUnit>/contents>/articles', templateShareable: true }">
+                                    <items>   
+                                        <CustomListItem
+                                            type="Active"
+                                            press=".onItemSelect"
+                                            class="sapUiSmallMarginBeginEnd"
+                                        >
+                                            <content>
+                                            <VBox>
+                                                <Text text="{handlingUnit>articleName}" class="greyBoxBackground listItemHeaderText"/>
+                                                <Text text="Quantité : {handlingUnit>quantity}" class="sapUiTinyMarginBegin"/>
+                                                <Text text="Lot : {handlingUnit>batch}" visible="{path: 'handlingUnit>batch', formatter: '.batchVisible'}"
+                                                    class="sapUiTinyMarginBegin"/>
+                                            </VBox>    
+                                            </content>
+                                        </CustomListItem>
+                                    </items>
+                                </List>
+                        </VBox>
+                    </CustomListItem> 
+                </items>
+        </List>
+    </content>
+    <footer>
+            <OverflowToolbar class="sapUiTinyMarginTop">
+                <content>
+                    <ToolbarSpacer/>
+                    <Button text="Retour" press=".onGoBack" type="Back"/>
+                    <Button text="Valider" press=".onConfirm" type="Accept"/>
+                    <Button icon="sap-icon://less" press=".onDeleteItemPress"/>
+                    <Button icon="sap-icon://add" press=".onAddItemPress"/>
+                    <ToolbarSpacer/>
+                </content>       
+            </OverflowToolbar>
+    </footer>
+    <PullToRefresh id="pullToRefresh" refresh="handleRefresh"/>
+  </Page>
+</mvc:View>

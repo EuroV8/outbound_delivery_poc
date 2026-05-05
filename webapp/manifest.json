@@ -1,0 +1,179 @@
+{
+    "_version": "1.58.0",
+    "sap.app": {
+        "id": "ui5.livraisons",
+        "title": "Gestion Expéditions",
+        "description": "Application gérant les expéditions de commande",
+        "type": "application",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "sourceTemplate": {
+            "id": "@sap/ux-app-migrator:freestyle",
+            "version": "1.14.1",
+            "toolsId": "0bdf7c90-d8d9-418f-bb72-f73ba8069687"
+        },
+        "dataSources": {
+            "ZLIV_OT_SRV": {
+                "uri": "/sap/opu/odata/sap/ZLIV_OT_SRV",
+                "type": "OData",
+                "settings": {
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "dependencies": {
+            "minUI5Version": "1.108.0",
+            "libs": {
+                "sap.ui.core": {},
+                "sap.m": {},
+                "sap.f": {},
+                "sap.ndc": {}
+            }
+        },
+        "rootView": {
+            "viewName": "ui5.livraisons.view.App",
+            "type": "XML",
+            "id": "app"
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "type": "View",
+                "viewType": "XML",
+                "path": "ui5.livraisons.view",
+                "controlId": "app",
+                "controlAggregation": "pages"
+            },
+            "routes": [
+                {
+                    "pattern": "",
+                    "name": "launchpad",
+                    "target": "launchpad"
+                },
+                {
+                    "pattern": "deliveries-tos",
+                    "name": "deliveries_n_tos",
+                    "target": "deliveries_n_tos"
+                },
+                {
+                    "pattern": "ordres_prel/{deliveryNumber}",
+                    "name": "ordres_prel",
+                    "target": "ordres_prel"
+                },
+                {
+                    "pattern": "otconfirm={articleName}+{deliveryNumber}+{toNumber}+{toItemNumber}+{warehouseNr}+{location}+{desiredQuantity}",
+                    "name": "toConfirmation",
+                    "target": "toConfirmation"
+                },
+                {
+                    "pattern": "end_otconfirm",
+                    "name": "end_otconfirm",
+                    "target": "end_otconfirm"
+                },
+                {
+                    "pattern": "packingLaunchpad",
+                    "name": "packingLaunchpad",
+                    "target": "packingLaunchpad"
+                },
+                {
+                    "pattern": "startPackingLaunchpad",
+                    "name": "startPackingLaunchpad",
+                    "target": "startPackingLaunchpad"
+                },
+                {
+                    "pattern": "scanCode",
+                    "name": "scanCode",
+                    "target": "scanCode"
+                },
+                {
+                    "pattern": "codeGen",
+                    "name": "codeGen",
+                    "target": "codeGen"
+                },
+                {
+                    "pattern": "itemList={huNumber}",
+                    "name": "itemList",
+                    "target": "itemList"
+                },
+                {
+                    "pattern": "deleteItem={huNumber}+{itemNr}",
+                    "name": "deleteItem",
+                    "target": "deleteItem"
+                },
+                {
+                    "pattern": "addItem={huNumber}",
+                    "name": "addItemLaunchpad",
+                    "target": "addItemLaunchpad"
+                },
+                {
+                    "pattern": "addItemScan={huNumber}",
+                    "name": "addItemScan",
+                    "target": "addItemScan"
+                }
+            ],
+            "targets": {
+                "launchpad": {
+                    "viewName": "Launchpad"
+                },
+                "deliveryPreparation": {
+                    "viewName": "DeliveryList"
+                },
+                "ordres_prel": {
+                    "viewName": "TOList"
+                },
+                "deliveries_n_tos": {
+                    "viewName": "Deliveries_n_TOs"
+                },
+                "toConfirmation": {
+                    "viewName": "TOConfirmation"
+                },
+                "end_otconfirm": {
+                    "viewName": "AfterTOConfirm"
+                },
+                "packingLaunchpad": {
+                    "viewName": "PackingLaunchpad"
+                },
+                "startPackingLaunchpad": {
+                    "viewName": "StartPackingLaunchpad"
+                },
+                "scanCode": {
+                    "viewName": "ScanCode"
+                },
+                "codeGen": {
+                    "viewName": "CodeGen"
+                },
+                "itemList": {
+                    "viewName": "ItemList"
+                },
+                "deleteItem": {
+                    "viewName": "DeleteItem"
+                },
+                "addItemLaunchpad": {
+                    "viewName": "AddItemLaunchpad"
+                },
+                "addItemScan": {
+                    "viewName": "AddItemScan"
+                }
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        }
+    }
+}

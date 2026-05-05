@@ -1,0 +1,37 @@
+specVersion: "3.1"
+metadata:
+  name: ui5.livraisons
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: false
+        backend:
+          - path: /sap
+            url: http://my-sap-backend:8000
+            client: "800"
+            destination: MY_SAP_BACKEND
+          - url: http://my-sap-backend:8000
+            path: /sap
+            destination: MY_SAP_BACKEND
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: ui5.livraisons
+        ui5Theme: sap_fiori_3
+framework:
+  name: OpenUI5
+  version: "1.126.1"

@@ -1,0 +1,38 @@
+<mvc:View
+    controllerName="ui5.livraisons.controller.CodeGen"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+  <Page>
+    <customHeader>
+      <Bar>
+        <contentLeft>
+          <Image src="img/logo.svg" width="2.7rem"/>
+        </contentLeft>
+        <contentMiddle>
+          <Title text="Génération d'étiquette manquante"/>
+        </contentMiddle>
+      </Bar>
+    </customHeader> 
+    <content>
+      <VBox justifyContent="SpaceBetween" fitContainer="true">
+        <FlexBox height="100%" direction="Row" justifyContent="Center" alignItems="Center">
+          <HBox width="50%" height="60%" class="blueBoxBackground sapUiTinyMarginEnd" justifyContent="Center" alignItems="Center">
+            <Label text="Nouveau n° :" width="auto" class="boldText" wrapping="true"/>
+          </HBox>
+          <HBox width="50%" height="60%" justifyContent="Center" alignItems="Center" class="greyBoxBackground sapUiTinyMarginBegin">
+            <Text id="codeText" text="Appuyer sur 'générer'" class="dynaText" wrapping="true"/>
+          </HBox>
+        </FlexBox>
+        <Toolbar class="sapUiSmallMargin">
+          <layoutData>
+            <FlexItemData growFactor="1" />
+          </layoutData>
+          <Button width="50%" text="Annuler" type="Back" press=".onGoBack" />
+          <ToolbarSpacer/>
+          <Button width="50%" text="Générer" type="Accept" press=".generateCode"/>
+        </Toolbar>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

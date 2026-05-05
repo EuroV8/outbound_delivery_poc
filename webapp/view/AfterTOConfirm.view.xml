@@ -1,0 +1,41 @@
+<mvc:View
+    controllerName="ui5.livraisons.controller.AfterTOConfirm"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+  <Page>
+    <customHeader>
+      <Bar>
+        <contentLeft>
+          <Image src="img/logo.svg" width="2.7rem"/>
+        </contentLeft>
+        <contentMiddle>
+          <Title text="Fin de prélèvement"/>
+        </contentMiddle>
+      </Bar>
+    </customHeader>  
+    <content>
+      <VBox class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiTinyMarginEnd" alignItems="Center">
+        <VBox class="blueBoxBackground sapUiSmallMargin" alignItems="Center">
+          <Text text="Passer au packing?" class="questionText sapUiLargeMarginTop sapUiLargeMarginBottom" />
+        </VBox>
+        <HBox>
+          <GenericTile header="Retour" press="onGoBack" class="sapUiSmallMarginBegin sapUiSmallMarginEnd customTileHeader">
+            <TileContent footer="Vers liste livraisons">
+              <ImageContent src="sap-icon://nav-back" />
+            </TileContent>
+          </GenericTile>
+          <GenericTile header="Procéder au Packing" press="onProceedToPacking" class="sapUiSmallMarginBegin sapUiSmallMarginEnd customTileHeader">
+            <TileContent footer="Packing">
+              <VBox fitContainer="true" alignItems="Start" justifyContent="End" class="iconContainer">
+                <items>
+                  <Label text="&#xe164;" class="packingIcon"/>
+                </items>
+              </VBox>
+            </TileContent>
+          </GenericTile>
+        </HBox>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

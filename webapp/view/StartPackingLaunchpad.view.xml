@@ -1,0 +1,41 @@
+<mvc:View
+    controllerName="ui5.livraisons.controller.StartPackingLaunchpad"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+    <Page>
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Image src="img/logo.svg" width="2.7rem"/>
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Nouveau Packing"/>
+                </contentMiddle>
+            </Bar>
+        </customHeader>
+        <content>
+            <FlexBox wrap="Wrap" alignItems="Start">
+                <items>
+                    <GenericTile class="sapUiTinyMargin customTileHeader" 
+                        header="Scanner" press=".onScanCode">
+                        <TileContent footer="Etiquette palette" class="sapUiTinyMarginBottom">
+                            <ImageContent src="sap-icon://bar-code"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin customTileHeader" 
+                        header="Etiquette manquante" press=".onLostCode">
+                        <TileContent footer="Ou perdue" class="sapUiTinyMarginBottom">
+                            <ImageContent src="sap-icon://clear-all"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin customTileHeader" 
+                        header="Retour Packing" press=".onGoBack">
+                        <TileContent footer="Launchpad Packing" class="sapUiTinyMarginBottom">
+                            <ImageContent src="sap-icon://arrow-left"/>
+                        </TileContent>
+                    </GenericTile>
+                </items>
+            </FlexBox>
+        </content>
+    </Page>
+</mvc:View>

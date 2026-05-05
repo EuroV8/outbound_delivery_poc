@@ -1,0 +1,215 @@
+/* ============================================== */
+/* ============ BUSINESS SUITE ICONS ============ */
+@font-face {
+  font-family: 'BusinessSuiteInAppSymbols';
+  src: url('../fonts/BusinessSuiteInAppSymbols.ttf') format('truetype');
+}
+.forkliftIcon{
+  font-family: 'BusinessSuiteInAppSymbols', sans-serif;
+  font-size: 2.5rem;
+}
+
+.packingIcon{
+  font-family: 'BusinessSuiteInAppSymbols', sans-serif;
+  font-size: 2.5rem;
+}
+
+/* ============================================== */
+
+/* ============================================== */
+/* ================ CUSTOM TILES =============== */
+
+.tileContentCentered{
+  display: flex;
+  align-items: center;
+  height : 100%;
+  text-align: center;
+}
+
+.customTileHeader .sapMText,
+.customTileHeader .sapMTileTitle {
+  font-size: 1.2rem;
+}
+
+/* used to make icons be positioned like ImageContent (bottom left of the tile) */
+.iconContainer{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: start;
+  justify-content: end;
+}
+
+/* ============================================== */
+
+/* ============================================== */
+/* =============== CUSTOM TABLES  =============== */
+.customHeader{
+  background-color: rgb(123, 166, 247) !important;
+  padding: 5px !important;
+  border-radius: 2px !important;
+}
+.customDeliveryHeaderText {
+  font-size: 1.2rem;
+}
+
+/* dirty solution to display a table without cells (only keeping the headers) */
+#__table0-nodata {
+  display: none !important;
+}
+#__table2-nodata{
+  display: none !important;
+}
+/* ============================================== */
+
+.toConfirmBoldText{
+  display: flex;
+  font-weight: bold;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.toBoldText{
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.toConfirmInfoText{
+  font-size: 1rem;
+}
+
+.toLocation{
+  padding: 5px;
+  background-color: rgb(123, 166, 247);
+  border-radius: 5px;
+}
+
+.toLocationCenterText{
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  height: 100%; /* Ensure it takes full height */
+}
+
+.customColumn{
+  background-color: rgb(123, 166, 247);
+}
+.customColumn:hover{
+  background-color: rgb(172, 195, 238);
+}
+
+.customColumnText{
+  color : rgb(54, 54, 54) !important;
+  font-weight: bold;
+  font-size: 1.1rem !important;
+}
+
+/* ============================================== */
+/* ========== LOCATION BOX STATES =============== */
+.toScannedLocation{
+  padding: 5px;
+  background-color: rgb(158, 166, 180);
+  border-radius: 5px;
+}
+.toScannedLocationOK{
+  background-color: rgb(57, 211, 103);
+}
+.toScannedLocationBAD{
+  background-color: rgb(211, 57, 57);
+}
+/* ============================================== */
+
+/* ============================================== */
+/* ========== QUANTITY BOX STATES =============== */
+.toQtyInput{
+  padding: 5px;
+  background-color: rgb(158, 166, 180);
+  border-radius: 5px;
+}
+.toQtyInputOK{
+  background-color: rgb(57, 211, 103);
+}
+.toQtyInputMORE{
+  background-color: rgb(218, 129, 46);
+}
+.toQtyInputLESS{
+  background-color: rgb(211, 57, 57);
+}
+/* ============================================== */
+
+/* ============================================== */
+/* ================ VARIOUS TEXT ================ */
+
+/*  Used for question prompts such as 
+    "are you sure you want to <x>" */
+.questionText{
+  display: flex;
+  font-weight: bold;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.boldText{
+  display: flex;
+  font-weight: bold;
+  color: black;
+  font-size: 2rem;
+}
+.bigText{
+  display: flex;
+  color: black;
+  font-size: 1.8rem !important;
+}
+.dynaText{
+  display: flex;
+  font-size: 1.2rem;
+}
+
+.listItemHeaderText{
+  display: flex;
+  font-weight: bold;
+  color: black;
+  font-size: 1.1rem;
+}
+.listItemPropertyText{
+  display: flex;
+  color: black;
+  font-size: 1.05rem;
+}
+
+.blueBoxBackground{
+  padding: 5px;
+  background-color: rgb(123, 166, 247) !important;
+  border-radius: 5px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.darkerBlueBoxBackground{
+  padding: 5px;
+  background-color: rgb(83, 141, 248) !important;
+  border-radius: 5px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.greyBoxBackground{
+  padding: 5px;
+  background-color: rgb(194, 196, 199) !important;
+  border-radius: 5px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ============================================== */
+/* ============== BARCODE SCANNER =============== */
+.big-input {
+  font-size: 1.5rem; /* Larger font size */
+  height: 3rem; /* Larger field height */
+}
+/* ============================================== */
+
+/* Increase specificity by targeting SAPUI5 classes */
+.sapMList .sapMLIBFocusable:focus, .sapMListItems .sapMLIBFocusable:focus {
+  outline: none !important;
+}
